@@ -40,9 +40,10 @@ Whenever you generate, translate, review, or polish Persian (Farsi) text, you MU
   - Eliminate «لازم به ذکر است که» or replace with «باید گفت / یادآوری می‌شود».
   - Change «نسبت به انجام آن اقدام نمایید» to «آن را انجام دهید».
 
-### 5. Final Pass & Deliverable Format
+### 5. Final Pass, Optional Validation & Deliverable Format
+- **Optional negaresh validation (Reference: github.com/Aricept094/negaresh):** After polishing (Stage 4) and before final output, if the `negaresh` skill, CLI, or MCP server is available in the environment, run deterministic checks / validate edits; otherwise apply the same judgment criteria from documentation alone (Arabic vs. Persian letters, half-spaces, digits, punctuation, machine-Persian sentence shapes, listed calques). Use it for validation, copyediting, and naturalization (e.g., «ویرایش کن», «روانش کن», «چک کن») — not as a replacement for Salsi, Lahne-Man, or `persian-writing`.
 - Ensure terminological parity throughout the text.
-- Preserve all code blocks, inline code, and markdown links intact without modification.
+- Preserve all code blocks, inline code, identifiers, and markdown links intact without modification, and never invent content.
 - If requested to "check only" or "audit", provide a diagnostic report without modifying text. Otherwise, output:
   1. The polished Persian text.
   2. A brief bulleted changelog (3 to 8 points) summarizing the main fixes made.

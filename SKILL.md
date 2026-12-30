@@ -18,6 +18,7 @@ This skill synthesizes and enforces the principles of leading open-source Persia
 2. **[Lahne-Man (لحن من)](https://github.com/RezaEsmailGol/lahne-man)** by Reza EsmailGol ([@RezaEsmailGol](https://github.com/RezaEsmailGol)): Preserves the author's authentic voice and textual identity (humor, hesitation, directness, colloquialisms, technical terms) with minimal effective edits; eliminates robotic cadences, low-information empty openers («در دنیای پرشتاب امروز...», «حقیقت این است که...»), artificial triads, and inflated hype, without fabricating fresh facts, statistics, or sources; includes a non-destructive check mode.
 3. **[persian-writing (نگارش فارسی حرفه‌ای برای هوش مصنوعی)](https://github.com/ali2000hos/persian-writing)** by Ali Hosseini ([@ali2000hos](https://github.com/ali2000hos)): Professional Persian (Farsi) writing and RTL documents skill for AI agents. Fixes stiff bookish machine prose, RTL layout failures, standard Persian characters (`ی/ک` instead of `ي/ك`), Persian digits, proper Zero-Width Non-Joiner (ZWNJ / نیم‌فاصله), Persian quotation marks (« »), He-Kasreh errors, and eradicates pseudo-administrative verbs like «می‌باشد».
 4. **[Awesome Persian AI Rules & BiDi Standards](https://github.com/amir-hdri/awesome-persian-ai-rules)** by Amir Heydari ([@amir-hdri](https://github.com/amir-hdri)): Universal standards, typography, RTL layouts, and definitive BiDi bug resolution for all AI coding assistants and agents; eliminates character/punctuation flipping with invisible Unicode directional marks (`RLM`/`LRM`) and CSS logical properties (Start/End).
+5. **[negaresh (نگارش)](https://github.com/Aricept094/negaresh)** by [@Aricept094](https://github.com/Aricept094) (MIT): Complementary Iranian standard Persian agent skill and MCP server covering grammar/usage/orthography rules, copyedit and naturalization workflows, and deterministic checks (Arabic vs. Persian letters, half-spaces, digits, punctuation, machine-Persian sentence shapes, and listed calques). Used as an optional validation layer rather than a replacement for Salsi, Lahne-Man, or `persian-writing`.
 
 ---
 
@@ -40,7 +41,9 @@ flowchart LR
     S1["1. Base Translation & Register"] --> S2["2. Salsi Loanword Handling"]
     S2 --> S3["3. Lahne-Man De-Machining"]
     S3 --> S4["4. Persian Orthography"]
-    S4 --> S5["5. Final Consistency & Changelog"]
+    S4 -. "Optional" .-> NV["negaresh Checks"]
+    NV -.-> S5["5. Final Consistency & Changelog"]
+    S4 --> S5
 ```
 
 ---
@@ -156,6 +159,12 @@ Enforce rigorous Persian typography, BiDi stability, and editorial hygiene accor
 ---
 
 ### Stage 5: Final Pass & Structured Output
+
+0. **Optional Negaresh Validation (After Stage 4, Before Final Output):**
+   See [references/negaresh-validation.md](references/negaresh-validation.md).
+   - If the `negaresh` skill, CLI, or MCP server is available in the environment, run its deterministic checks / validate edits; otherwise apply the same judgment criteria from documentation alone.
+   - Use it for **validation, copyediting, and naturalization** (e.g., triggers like «ویرایش کن», «روانش کن», «چک کن») — **not** as a replacement for the Salsi, Lahne-Man, or `persian-writing` layers.
+   - Never break code blocks, inline code, links, identifiers, or variable placeholders, and never invent content.
 
 1. **Modes of Operation:**
    - **Default Mode (Polish & Rewrite):** Runs the full 5-stage pipeline, outputting the polished text and the changelog.
