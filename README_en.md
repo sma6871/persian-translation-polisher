@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/banner-en.jpg" alt="Persian Translation Polisher" width="100%" />
+</p>
+
 # Persian Translation Polisher (پالایشگر ترجمه و نگارش فارسی)
 
 <p align="center">
@@ -5,7 +9,7 @@
   <a href="README_en.md"><b>English</b></a>
 </p>
 
-A modular, agent-ready AI skill that runs an automated quality and refinement pipeline on Persian (Farsi) text. It transforms mechanical, machine-translated, or AI-generated Persian into authentic, fluent, orthographically clean, and technically precise Persian.
+A modular, agent-ready AI skill — a unified synthesis of trusted Persian skills, not another standalone tool — that runs an automated quality and refinement pipeline on Persian (Farsi) text. It transforms mechanical, machine-translated, or AI-generated Persian into authentic, fluent, orthographically clean, and technically precise Persian.
 
 ---
 
@@ -41,34 +45,22 @@ To make this skill available across your Claude Code workflows:
 - **Global-level:** Copy this folder to `~/.claude/skills/persian-translation-polisher/`.
 - Claude Code will automatically discover `SKILL.md` when you ask to translate, polish, or generate Persian content.
 
-### 2. Cursor IDE
-You can use this skill in Cursor via either `.cursorrules` or Cursor MDC Rules:
+### 2. OpenAI Codex CLI & Gemini CLI
+- **As a skill:** Place this folder under `.agents/skills/persian-translation-polisher/` in your project so the CLI automatically discovers `SKILL.md`.
+- **As project instructions:** Paste the prompt block from [`PROMPT.md`](./PROMPT.md) into `AGENTS.md` (for Codex CLI) or `GEMINI.md` (for Gemini CLI).
 
-#### Option A: Cursor MDC Rule (Recommended for Cursor 0.40+)
-Create `.cursor/rules/persian-polisher.mdc`:
-```markdown
----
-description: Automatically polish and humanize Persian translations and text
-globs: **/*.{md,mdx,json,po,ts,tsx,html}
-alwaysApply: false
----
+### 3. GitHub Copilot
+- Add the prompt block from [`PROMPT.md`](./PROMPT.md) to `.github/copilot-instructions.md` at the root of your repository.
 
-# Include instructions from PROMPT.md
-```
-*(Copy the prompt block from [`PROMPT.md`](./PROMPT.md) into this file).*
-
-#### Option B: Global / Workspace `.cursorrules`
-Append the contents of [`PROMPT.md`](./PROMPT.md) directly to your project's `.cursorrules`.
-
-### 3. Google Antigravity / OpenMontage
+### 4. Google Antigravity / OpenMontage
 - This skill is located in `.agents/skills/persian-translation-polisher/`.
 - The agent automatically loads `SKILL.md` whenever Persian translation, localization, or copy review is requested.
 
-### 4. Windsurf / Roo Code / Cline
+### 5. Windsurf / Roo Code / Cline
 - For Windsurf: Add the contents of [`PROMPT.md`](./PROMPT.md) to your `.windsurfrules`.
 - For Roo Code / Cline: Add as a Custom Instruction in the extension settings or in `.clinerules`.
 
-### 5. ChatGPT (Custom Instructions / GPTs) & Claude Projects
+### 6. ChatGPT (Custom Instructions / GPTs) & Claude Projects
 - Copy the text inside the code fence in [`PROMPT.md`](./PROMPT.md) and paste it into:
   - **ChatGPT:** "How would you like ChatGPT to respond?"
   - **Claude:** "Project Instructions" or System Prompt.

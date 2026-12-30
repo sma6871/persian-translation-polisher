@@ -55,7 +55,7 @@ Consult the upstream repository for the authoritative rule set and full check li
 ```
 
 ### MCP Server (`uvx` / `pip`)
-Add to your MCP client config (Claude Desktop, Cursor `~/.cursor/mcp.json`, etc.):
+Add to your MCP client config (Claude Desktop, VS Code, Codex CLI, Gemini CLI, etc.):
 ```json
 {
   "mcpServers": {

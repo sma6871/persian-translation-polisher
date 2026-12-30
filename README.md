@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/banner-fa.jpg" alt="پالایشگر ترجمه و نگارش فارسی" width="100%" />
+</p>
+
 # پالایشگر ترجمه و نگارش فارسی (Persian Translation Polisher)
 
 <p align="center">
@@ -5,7 +9,7 @@
   <a href="README_en.md"><b>English</b></a>
 </p>
 
-یک مهارت (Skill) ماژولار و آماده برای عامل‌های هوش مصنوعی (AI Agents)، کِرسِر (Cursor) و کلود کد (Claude Code) که فرایند ۵ مرحله‌ای کنترل کیفیت را روی متون فارسی اعمال می‌کند. این ابزار ترجمه‌های ماشینی، مکانیکی یا خروجی‌های هوش مصنوعی را به فارسی طبیعی، شیوا، پیراسته از تکلف و از نظر فنی و رسم‌الخطی دقیق تبدیل می‌کند.
+یک مهارت (Skill) ماژولار و آماده برای عامل‌های هوش مصنوعی (AI Agents)، کلود کد (Claude Code)، کدکس (OpenAI Codex CLI)، جمینای سی‌ال‌آی (Gemini CLI) و گیت‌هاب کوپایلوت (GitHub Copilot) که فرایند ۵ مرحله‌ای کنترل کیفیت را روی متون فارسی اعمال می‌کند. این مجموعه ترکیبی یکپارچه از مهارت‌های مرجع فارسی است و ترجمه‌های ماشینی، مکانیکی یا خروجی‌های هوش مصنوعی را به فارسی طبیعی، شیوا، پیراسته از تکلف و از نظر فنی و رسم‌الخطی دقیق تبدیل می‌کند.
 
 ---
 
@@ -41,34 +45,22 @@
 - **در سطح سراسری (Global):** این پوشه را در مسیر `~/.claude/skills/persian-translation-polisher/` کپی کنید.
 - کلود کد به‌طور خودکار با درخواست‌های ترجمه یا بازبینی فارسی، فایل `SKILL.md` را شناسایی و فعال می‌کند.
 
-### ۲. محیط توسعه کرسر (Cursor IDE)
-می‌توانید از طریق قوانین MDC یا `.cursorrules` از این مهارت استفاده کنید:
+### ۲. اوپن‌ای‌آی کدکس (OpenAI Codex CLI) و جمینای سی‌ال‌آی (Gemini CLI)
+- **از طریق مهارت (Skill):** این پوشه را در مسیر `.agents/skills/persian-translation-polisher/` پروژهٔ خود قرار دهید تا ابزار به‌صورت خودکار `SKILL.md` را شناسایی کند.
+- **از طریق فایل دستورالعمل پروژه:** محتوای داخل بلوک کد در [`PROMPT.md`](./PROMPT.md) را در فایل `AGENTS.md` (برای Codex CLI) یا `GEMINI.md` (برای Gemini CLI) اضافه کنید.
 
-#### روش نخست: فایل قانون MDC (پیشنهادی برای Cursor 0.40 به بالا)
-فایل `.cursor/rules/persian-polisher.mdc` را با محتوای زیر بسازید:
-```markdown
----
-description: Automatically polish and humanize Persian translations and text
-globs: **/*.{md,mdx,json,po,ts,tsx,html}
-alwaysApply: false
----
+### ۳. گیت‌هاب کوپایلوت (GitHub Copilot)
+- محتوای داخل بلوک کد در [`PROMPT.md`](./PROMPT.md) را به فایل `.github/copilot-instructions.md` در ریشهٔ پروژه اضافه کنید تا در بازبینی و تولید متون فارسی اعمال شود.
 
-# محتوای پرونده PROMPT.md را اینجا قرار دهید
-```
-*(متن داخل بلوک کد در فایل [`PROMPT.md`](./PROMPT.md) را در این فایل کپی کنید).*
-
-#### روش دوم: فایل سراسری `.cursorrules`
-متن [`PROMPT.md`](./PROMPT.md) را مستقیماً به انتهای پروندهٔ `.cursorrules` پروژهٔ خود اضافه کنید.
-
-### ۳. گوگل آنتی‌گرویتی (Google Antigravity / OpenMontage)
+### ۴. گوگل آنتی‌گرویتی (Google Antigravity / OpenMontage)
 - این مهارت در مسیر `.agents/skills/persian-translation-polisher/` مستقر است.
 - ایجنت به‌طور خودکار هنگام هرگونه درخواست ترجمه، بومی‌سازی یا ویرایش متن فارسی آن را فراخوانی می‌کند.
 
-### ۴. ویندسرف، رو کد و کلاین (Windsurf / Roo Code / Cline)
+### ۵. ویندسرف، رو کد و کلاین (Windsurf / Roo Code / Cline)
 - در **Windsurf:** محتوای [`PROMPT.md`](./PROMPT.md) را به `.windsurfrules` اضافه کنید.
 - در **Roo Code / Cline:** آن را در بخش Custom Instructions یا داخل `.clinerules` قرار دهید.
 
-### ۵. وب‌سایت‌های ChatGPT و Claude
+### ۶. وب‌سایت‌های ChatGPT و Claude
 - بلوک متنی داخل [`PROMPT.md`](./PROMPT.md) را کپی کنید و در:
   - **ChatGPT:** بخش Custom Instructions
   - **Claude:** بخش Project Instructions یا System Prompt

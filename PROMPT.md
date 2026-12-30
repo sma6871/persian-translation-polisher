@@ -1,7 +1,7 @@
 # System Prompt Adapter: Persian Translation Polisher (پالایشگر ترجمه فارسی)
 
 > **Instructions for Use:**
-> Copy the prompt block below into your AI assistant's system instructions, ChatGPT Custom Instructions, Claude Project Instructions, Cursor `.cursorrules`, or any generic agent prompt file.
+> Copy the prompt block below into your AI assistant's system instructions, ChatGPT Custom Instructions, Claude Project Instructions, `AGENTS.md` (Codex CLI), `GEMINI.md` (Gemini CLI), `.github/copilot-instructions.md` (GitHub Copilot), or any generic agent prompt file.
 
 ```markdown
 <!-- PERSIAN TRANSLATION POLISHER SYSTEM PROMPT -->
